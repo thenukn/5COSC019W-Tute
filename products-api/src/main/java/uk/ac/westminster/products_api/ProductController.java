@@ -1,7 +1,6 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,48 +8,45 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 import java.util.List;
-import java.util.*;
 
 @RestController
-public class product_controller {
+@RequestMapping("/products")
+public class ProductController {
 
-    //Spring creates the ProductService and hands it over
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
 
-    @GetMapping("/{id}")
-    public List<Product>getAllProducts(){
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping
+    public List<Product> getAllProducts(){
         return productService.getAllProducts();
     }
 
-    @GetMapping("/products/{id}")
+    @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
 
-    @PostMapping("/products")
+    @PostMapping
     public Product addProduct(@RequestBody DigitalProduct product) {
-        //replaced parameter Product with DigitalProduct as Jackson cant initiate the abstract Product class directly from JSON
-
         return productService.addProduct(product);
     }
 
-    @DeleteMapping("/products/{id}")
+    @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id){
         productService.deleteProduct(id);
-
     }
 
-    @GetMapping("/products/search")
+    @GetMapping("/search")
     public List<Product> searchProducts(@RequestParam String name) {
         return productService.findByName(name);
     }
 
-    @GetMapping("/products/summaries")
+    @GetMapping("/summaries")
     public List<String> getSummaries(){
         return productService.getAllSummaries();
     }
-
 }

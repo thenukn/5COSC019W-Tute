@@ -1,0 +1,39 @@
+@startuml
+
+class ProductController {
+  - productService : ProductService
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + deleteProduct(id : Long) : void
+  + searchProducts(name : String) : List<Product>
+  + getSummaries() : List<String>
+}
+
+class ProductService {
+  - repository : ProductRepository
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+  + findByName(name : String) : List<Product>
+  + getAllSummaries() : List<String>
+}
+
+interface ProductRepository {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+}
+
+ProductController ..> ProductService
+ProductService ..> ProductRepository
+ProductRepository <|.. InMemoryProductRepository
+
+@enduml
