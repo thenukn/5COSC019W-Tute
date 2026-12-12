@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="tutorial7-repository-design" name="Tutorial 7">
+    <mxGraphModel dx="1120" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;align=center;verticalAlign=top;" value="&lt;table border=&#39;0&#39; style=&#39;width:100%; border-collapse:collapse; background-color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#000000;&#39;&gt;&lt;tr&gt;&lt;td align=&#39;center&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; font-weight:bold; font-size:13px;&#39;&gt;ProductController&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; line-height:1.4;&#39;&gt;- productService : ProductService&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; line-height:1.4;&#39;&gt;+ getAllProducts() : List&amp;lt;Product&amp;gt;&lt;br/&gt;+ getProductById(id : Long) : Product&lt;br/&gt;+ addProduct(product : DigitalProduct) : Product&lt;br/&gt;+ deleteProduct(id : Long) : void&lt;br/&gt;+ searchProducts(name : String) : List&amp;lt;Product&amp;gt;&lt;br/&gt;+ getSummaries() : List&amp;lt;String&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="240" width="310" x="30" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;align=center;verticalAlign=top;" value="&lt;table border=&#39;0&#39; style=&#39;width:100%; border-collapse:collapse; background-color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#000000;&#39;&gt;&lt;tr&gt;&lt;td align=&#39;center&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; font-weight:bold; font-size:13px;&#39;&gt;ProductService&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; line-height:1.4;&#39;&gt;- repository : ProductRepository&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; line-height:1.4;&#39;&gt;+ getAllProducts() : List&amp;lt;Product&amp;gt;&lt;br/&gt;+ getProductById(id : Long) : Product&lt;br/&gt;+ addProduct(product : Product) : Product&lt;br/&gt;+ deleteProduct(id : Long) : void&lt;br/&gt;+ findByName(name : String) : List&amp;lt;Product&amp;gt;&lt;br/&gt;+ getAllSummaries() : List&amp;lt;String&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="240" width="320" x="410" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;align=center;verticalAlign=top;" value="&lt;table border=&#39;0&#39; style=&#39;width:100%; border-collapse:collapse; background-color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#000000;&#39;&gt;&lt;tr&gt;&lt;td align=&#39;center&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; font-weight:bold; font-size:13px;&#39;&gt;&amp;laquo;interface&amp;raquo;&lt;br/&gt;ProductRepository&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; line-height:1.4;&#39;&gt;+ findAll() : List&amp;lt;Product&amp;gt;&lt;br/&gt;+ findById(id : Long) : Optional&amp;lt;Product&amp;gt;&lt;br/&gt;+ save(product : Product) : Product&lt;br/&gt;+ delete(id : Long) : void&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="190" width="320" x="810" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;align=center;verticalAlign=top;" value="&lt;table border=&#39;0&#39; style=&#39;width:100%; border-collapse:collapse; background-color:#ffffff; font-family:Helvetica,Arial,sans-serif; font-size:12px; color:#000000;&#39;&gt;&lt;tr&gt;&lt;td align=&#39;center&#39; style=&#39;padding:6px; border-bottom:1px solid #000000; font-weight:bold; font-size:13px;&#39;&gt;InMemoryProductRepository&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;left&#39; style=&#39;padding:6px; line-height:1.4;&#39;&gt;- store : Map&amp;lt;Long, Product&amp;gt;&lt;br/&gt;- nextId : Long&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="120" width="320" x="810" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="6" edge="1" parent="1" source="2" target="3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" source="3" target="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" edge="1" parent="1" source="5" target="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
