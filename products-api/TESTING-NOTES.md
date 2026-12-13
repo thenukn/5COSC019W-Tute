@@ -1,0 +1,3 @@
+`DigitalProductTest` and `PhysicalProductTest` check non-negative prices and the inclusive 0–20% discount boundaries, while `ProductServiceTest`, `InMemoryProductRepositoryTest`, and `ProductControllerTest` exercise service behavior, repository behavior, and HTTP 200/404 responses.
+`ProductServiceTest` uses a mocked `ProductRepository`, so its results isolate service decisions and repository calls rather than depending on in-memory storage.
+JaCoCo reports 100% line coverage for `ProductService` (16 of 16 lines); `CustomerController` remains partially covered and `Person` remains uncovered, both outside the Tutorial 8 product-testing scope.

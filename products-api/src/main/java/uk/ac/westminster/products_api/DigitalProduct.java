@@ -34,14 +34,19 @@ public class DigitalProduct extends Product
     }
 
     private double discountedPrice;
+    private boolean discountApplied;
 
     @Override
     public void applyDiscount(double rate) {
+        if (!Double.isFinite(rate) || rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
         discountedPrice = getPrice() * (1 - rate);
+        discountApplied = true;
     }
 
     @Override
     public double getDiscountedPrice() {
-        return discountedPrice;
+        return discountApplied ? discountedPrice : getPrice();
     }
 }

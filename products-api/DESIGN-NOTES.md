@@ -1,3 +1,3 @@
 `ProductService.java` applies the Dependency Inversion Principle for modularity by depending on the `ProductRepository` interface instead of `InMemoryProductRepository`.
-`ProductServiceTests.java` can construct the service with a mocked repository, so service behavior is testable without starting Spring or depending on in-memory application state.
+`ProductServiceTest.java` can construct the service with a mocked repository, so service behavior is testable without starting Spring or depending on in-memory application state.
 For a database swap, only the `ProductRepository` implementation and its Spring wiring would change; `ProductService.java` and `ProductController.java` would continue using the same contract.

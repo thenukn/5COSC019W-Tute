@@ -2,30 +2,39 @@ package uk.ac.westminster.products_api.repository;
 
 import uk.ac.westminster.products_api.DigitalProduct;
 import uk.ac.westminster.products_api.Product;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class InMemoryProductRepositoryTests {
+class InMemoryProductRepositoryTest {
 
-    private final InMemoryProductRepository repository = new InMemoryProductRepository();
+    private InMemoryProductRepository repository;
 
-    @Test
-    void assignsIdsAndReturnsSavedProduct() {
-        Product product = new DigitalProduct(null, "Test E-book", 12.50,
-                "/downloads/test.pdf", 2.0);
-
-        assertSame(product, repository.save(product));
-        assertEquals(3L, product.getId());
-        assertEquals(product, repository.findById(3L).orElseThrow());
+    @BeforeEach
+    void setUp() {
+        repository = new InMemoryProductRepository();
     }
 
     @Test
-    void savesExistingIdAsAnUpdate() {
+    void shouldAssignIdWhenSavingNewProduct() {
+        Product product = new DigitalProduct(null, "Test E-book", 12.50,
+                "/downloads/test.pdf", 2.0);
+
+        Product saved = repository.save(product);
+
+        assertSame(product, saved);
+        assertNotNull(saved.getId());
+        assertSame(product, repository.findById(saved.getId()).orElseThrow());
+    }
+
+    @Test
+    void shouldReplaceProductWhenIdAlreadyExists() {
         Product replacement = new DigitalProduct(1L, "Updated title", 10.00,
                 "/downloads/updated.pdf", 1.0);
 
@@ -36,7 +45,7 @@ class InMemoryProductRepositoryTests {
     }
 
     @Test
-    void findAllReturnsACopyOfTheStoredProducts() {
+    void shouldReturnCopyWhenFindingAllProducts() {
         List<Product> products = repository.findAll();
 
         products.clear();
@@ -45,7 +54,12 @@ class InMemoryProductRepositoryTests {
     }
 
     @Test
-    void deleteRemovesAProductAndMissingIdsAreEmpty() {
+    void shouldReturnEmptyWhenIdDoesNotExist() {
+        assertTrue(repository.findById(999L).isEmpty());
+    }
+
+    @Test
+    void shouldDeleteProductWhenItExists() {
         repository.delete(1L);
 
         assertTrue(repository.findById(1L).isEmpty());

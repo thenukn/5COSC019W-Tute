@@ -13,7 +13,7 @@ public abstract class Product {
     public Product(Long id, String name, double price) {
         this.id= id;
         this.name=name;
-        this.price = price;
+        setPrice(price);
 
     }
 
@@ -41,6 +41,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (!Double.isFinite(price) || price < 0) {
+            throw new IllegalArgumentException("Price must be a finite, non-negative value");
+        }
         this.price = price;
     }
 
